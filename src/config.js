@@ -4,12 +4,11 @@ import path from 'node:path';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function need(name) {
-  const v = process.env[name];
-  if (!v) {
-    console.error(`Missing setting ${name}. Copy .env.example to .env and fill it in.`);
-    process.exit(1);
-  }
+// Required settings that are empty: all of them are listed at once, then the store stops.
+const missing = [];
+function need(name, fallback = '') {
+  const v = (process.env[name] || '').trim() || fallback;
+  if (!v) missing.push(name);
   return v;
 }
 
@@ -17,7 +16,8 @@ const lifetime = Math.max(3, parseInt(process.env.PAYWAY_QR_LIFETIME_MIN || '10'
 
 export const config = {
   port: parseInt(process.env.PORT || '3000', 10),
-  publicUrl: need('PUBLIC_URL').replace(/\/+$/, ''),
+  // Render sets RENDER_EXTERNAL_URL (https://<name>.onrender.com) itself, so PUBLIC_URL is optional there
+  publicUrl: need('PUBLIC_URL', process.env.RENDER_EXTERNAL_URL).replace(/\/+$/, ''),
   shopName: process.env.SHOP_NAME || 'Kheang Top Up',
   trustProxy: process.env.TRUST_PROXY === '1',
   // 0 (default): anyone can buy. Without a seller key: ROS LD store price. With a key: the seller's discount.
@@ -29,7 +29,7 @@ export const config = {
   dbFile: path.resolve(ROOT, process.env.DB_FILE || 'data/store.db'),
 
   rosld: {
-    base: need('ROSLD_BASE').replace(/\/+$/, ''),
+    base: need('ROSLD_BASE', 'https://platform.banteaystudio.com/api/v1').replace(/\/+$/, ''),
     key: need('ROSLD_API_KEY'),
   },
 
@@ -57,3 +57,11 @@ export const config = {
   // Selling prices per pack (config/packs.json)
   packPrices: JSON.parse(readFileSync(path.join(ROOT, 'config', 'packs.json'), 'utf8')),
 };
+
+if (missing.length) {
+  console.error(`Missing setting${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}.`);
+  console.error(process.env.RENDER
+    ? 'Add it in Render: your service > Environment > Add Environment Variable, then Save and deploy.'
+    : 'Copy .env.example to .env and fill it in.');
+  process.exit(1);
+}
