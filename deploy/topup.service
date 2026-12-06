@@ -1,0 +1,26 @@
+[Unit]
+Description=Kheang Top Up store
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=topup
+Group=topup
+WorkingDirectory=/opt/topup
+ExecStart=/usr/bin/node --env-file=.env src/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# Hidden Chromium for ABA KHQR (installed by install.sh); it keeps its temporary files in /tmp
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/topup/browsers
+Environment=HOME=/tmp
+
+# Hardening: the app may only write its database folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/topup/data
+
+[Install]
+WantedBy=multi-user.target

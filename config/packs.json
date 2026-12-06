@@ -1,0 +1,3 @@
+{
+  "_help": "Price for customers WITHOUT a seller key, per ROS LD pack, in US cents (100 = $1.00). Packs not listed are sold at the ROS LD store price (no discount). Sellers with a key always pay the store price minus their discount. Set \"hidden\": true to stop selling a pack, e.g. \"d10000\": { \"hidden\": true }. Restart the site after editing."
+}

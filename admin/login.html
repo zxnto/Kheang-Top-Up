@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin sign in · Kheang Top Up</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-page">
+  <form id="login" class="login-card" novalidate>
+    <img src="/logo.png" alt="" width="56" height="56">
+    <h1>Admin sign in</h1>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit" id="go">Sign in</button>
+    <p id="msg" class="login-msg" hidden></p>
+    <a href="/">← Back to store</a>
+  </form>
+  <script src="/admin/login.js" type="module"></script>
+</body>
+</html>

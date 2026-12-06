@@ -1,0 +1,19 @@
+{
+  "name": "diamond-topup-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROS LD diamond top-up store with ABA PayWay KHQR payments",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env.mock src/server.js",
+    "mock": "node mock/mock-apis.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "playwright-core": "1.58.2"
+  }
+}
