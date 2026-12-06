@@ -260,6 +260,20 @@ app.post('/admin/api/orders/:id/cancel', wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
+// Delete an order for good. Only finished ones: expired, cancelled, delivered, refunded, or failed without payment.
+// Waiting (pending), paid and delivering orders can't be deleted: cancel them first, or let them finish.
+// A deleted delivered order no longer counts in Sales/Profit or the seller's "Sold".
+const DELETABLE = `status IN ('expired', 'cancelled', 'delivered', 'refunded') OR (status = 'failed' AND paid_at IS NULL)`;
+app.post('/admin/api/orders/:id/delete', wrap(async (req, res) => {
+  const o = getOrder(Number(req.params.id));
+  if (!o) throw new UserError('not_found', 404);
+  const ch = db.prepare(`DELETE FROM orders WHERE id = ? AND (${DELETABLE})`).run(o.id);
+  if (!ch.changes) throw new UserError('This order is still open: cancel it first, or wait until it is finished.');
+  if (o.pay_method === 'aba_khqr') { khqr.closeQr(o.id); khqr.scanned.delete(o.id); }
+  console.log(`[admin] order ${o.id} ${o.tran_id} deleted (was ${o.status}, ${o.amount_cents} cents, player ${o.player_id})`);
+  res.json({ ok: true });
+}));
+
 app.post('/admin/api/orders/:id/retry', wrap(async (req, res) => {
   const o = getOrder(Number(req.params.id));
   if (!o) throw new UserError('not_found', 404);

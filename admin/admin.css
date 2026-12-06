@@ -26,6 +26,8 @@ small { color: #6b7393; }
 .badge.expired { color: #6b7393; }
 .badge.cancelled { background: #f1f2f6; color: #6b7393; text-decoration: line-through; }
 button.cancel-btn { color: #b42318; }
+button.delete-btn { color: #fff; background: #b42318; border-color: #b42318; }
+button.delete-btn:hover { background: #912018; }
 
 header { gap: 16px; }
 .tabs { display: flex; gap: 4px; margin-right: auto; margin-left: 24px; }

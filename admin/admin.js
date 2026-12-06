@@ -114,6 +114,9 @@ async function loadOrders() {
     const khqrButtons = khqr && waiting ? `<button data-confirm="${o.id}">Confirm paid</button>` : '';
     // Cancel: any order that is not delivered and not being sent (unpaid, expired or failed).
     const cancelButton = waiting || o.status === 'failed' ? ` <button data-cancel="${o.id}" class="cancel-btn">Cancel</button>` : '';
+    // Delete: finished orders only (same rule as the server). Waiting/paid/sending orders: cancel first.
+    const canDelete = ['expired', 'cancelled', 'delivered', 'refunded'].includes(o.status) || (o.status === 'failed' && !o.paid_at);
+    const deleteButton = canDelete ? ` <button data-delete="${o.id}" class="delete-btn">Delete</button>` : '';
     const how = { aba_khqr: 'ABA KHQR', payway: 'PayWay' }[o.pay_method] || '';
     return `<tr>
       <td>${o.id}</td><td>${when(o.created)}</td><td><code>${esc(o.tran_id)}</code></td>
@@ -122,13 +125,28 @@ async function loadOrders() {
       <td>${o.seller_name ? esc(o.seller_name) : '<small>customer</small>'} ${how ? `<small class="how">${how}</small>` : ''}</td>
       <td><span class="badge ${o.status}">${o.status}</span></td>
       <td class="note">${esc(o.error)}</td>
-      <td>${action ? `<button data-retry="${o.id}">${action}</button>` : ''}${khqrButtons}${cancelButton}</td></tr>`;
+      <td>${action ? `<button data-retry="${o.id}">${action}</button>` : ''}${khqrButtons}${cancelButton}${deleteButton}</td></tr>`;
   }).join('') || '<tr><td colspan="11" class="empty">No orders</td></tr>';
   shownOrders = orders;
 }
 
 $('#rows').addEventListener('click', async (e) => {
-  const { confirm: cid, cancel: xid } = e.target.dataset || {};
+  const { confirm: cid, cancel: xid, delete: did } = e.target.dataset || {};
+  if (did) {
+    const o = shownOrders.find((x) => x.id === Number(did));
+    if (!o) return;
+    const yes = await confirmBox(
+      `Delete order ${o.tran_id} (${o.status}): ${usd(o.amount_cents)} for ${o.diamonds.toLocaleString()} diamonds to ${o.nickname} (${o.player_id})?\n` +
+      (o.status === 'delivered'
+        ? 'The diamonds were already sent. The order disappears from Sales, Profit and the seller\'s "Sold".\n'
+        : '') +
+      'This cannot be undone.',
+      { title: 'Delete order', ok: 'Delete', cancel: 'Keep it', danger: true });
+    if (!yes) return;
+    e.target.disabled = true;
+    try { await api('POST', `/admin/api/orders/${o.id}/delete`); } catch (err) { await tell(err.message); }
+    return loadAll();
+  }
   if (cid || xid) {
     const o = shownOrders.find((x) => x.id === Number(cid || xid));
     if (!o) return;
