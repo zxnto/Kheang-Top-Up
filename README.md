@@ -107,6 +107,26 @@ systemctl restart topup       # restart after editing .env
 
 The firewall allows SSH on port 22. If your server uses another SSH port, change `deploy/install.sh` first.
 
+### Or host it on Render (no server to manage)
+
+`render.yaml` + `Dockerfile` set everything up: Node 24, the hidden Chromium for ABA KHQR, HTTPS, and a
+1 GB **persistent disk** at `/var/data` for the database and seller-key secret (Render backs it up daily).
+Vercel and other "serverless" hosts can't run this store: no disk, no Chrome, and the store must keep
+running while it waits up to 10 minutes for each ABA payment.
+
+1. Render dashboard → **New → Blueprint** → pick this GitHub repo → **Apply**.
+2. Type the secret values Render asks for: `PUBLIC_URL` (e.g. `https://kheang-top-up.onrender.com`,
+   no slash at the end), `ADMIN_PASSWORD`, `ROSLD_API_KEY`, `ABA_PAY_LINK`, and `HELP_URL` (optional).
+3. ROS LD dashboard: add Render's **outbound IP addresses** (Render → your service → **Connect** →
+   Outbound) to the **IP allow-list**.
+4. Your own domain (optional): Render → your service → **Settings → Custom Domains**, then set
+   `PUBLIC_URL` to it.
+
+Plan: **Starter** (512 MB) runs 2 QR codes at once (`ABA_MAX_QR=2`). If the logs show the store
+restarting for lack of memory, or you get busy, move to **Standard** (2 GB) and raise `ABA_MAX_QR` to 4.
+Only one copy may run, because the database is a file on the disk. Every push to `main` deploys again;
+the disk and its orders are kept.
+
 ## Sellers (resellers with a key)
 
 **Anyone can buy; a seller key gives a discount.** Step 1 on the home page is "Seller key (optional)".

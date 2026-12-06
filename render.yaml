@@ -1,0 +1,39 @@
+# Render Blueprint: in Render, New > Blueprint > pick this GitHub repo.
+# Values marked "sync: false" are asked for once in Render's dashboard and never stored in git.
+services:
+  - type: web
+    name: kheang-top-up
+    runtime: docker
+    region: singapore        # closest to Cambodia
+    plan: starter            # a persistent disk needs a paid plan; the free plan would lose every order
+    numInstances: 1          # one copy only: the database is a file on the disk
+    healthCheckPath: /api/shop
+    autoDeploy: true         # every push to main deploys again
+    disk:
+      name: data
+      mountPath: /var/data   # store.db + seller-keys.secret (Render backs it up daily)
+      sizeGB: 1
+    envVars:
+      # ---- website ----
+      - key: PUBLIC_URL      # your site address, e.g. https://kheang-top-up.onrender.com (no slash at the end)
+        sync: false
+      - key: SHOP_NAME
+        value: Kheang Top Up
+      - key: ADMIN_PASSWORD  # /admin sign-in, 12+ characters
+        sync: false
+      - key: KEY_REQUIRED    # 0 = anyone can buy, 1 = sellers with a key only
+        value: "0"
+      - key: HELP_URL        # e.g. https://t.me/yourname, or leave empty
+        sync: false
+      # ---- ROS LD partner API ----
+      - key: ROSLD_BASE
+        value: https://platform.banteaystudio.com/api/v1
+      - key: ROSLD_API_KEY
+        sync: false
+      # ---- ABA payment link ----
+      - key: ABA_PAY_LINK
+        sync: false
+      - key: ABA_MAX_QR      # QR codes open at once, ~100 MB each: 2 fits the Starter plan (512 MB)
+        value: "2"
+      # ---- set by the Dockerfile ----
+      # DB_FILE=/var/data/store.db  TRUST_PROXY=1  ABA_BROWSER_CHANNEL=chromium
