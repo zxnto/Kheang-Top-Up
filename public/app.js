@@ -40,6 +40,8 @@ const T = {
     expires_in: 'QR expires in',
     waiting: 'Waiting for your payment…',
     open_aba: 'Open ABA Mobile',
+    save_qr: 'Save QR',
+    save_qr_done: 'Saved. In ABA Mobile tap Scan, then choose this photo from your gallery.',
     cancel: 'Cancel',
     paid_title: 'Payment received',
     paid_sub: 'Sending your diamonds… this takes a few seconds.',
@@ -134,6 +136,8 @@ const T = {
     expires_in: 'QR ផុតកំណត់ក្នុង',
     waiting: 'កំពុងរង់ចាំការបង់ប្រាក់របស់អ្នក…',
     open_aba: 'បើក ABA Mobile',
+    save_qr: 'រក្សាទុក QR',
+    save_qr_done: 'បានរក្សាទុក។ ក្នុង ABA Mobile ចុចស្កេន រួចជ្រើសរើសរូបនេះពីរូបភាពក្នុងទូរស័ព្ទ។',
     cancel: 'បោះបង់',
     paid_title: 'បានទទួលការបង់ប្រាក់',
     paid_sub: 'កំពុងផ្ញើពេជ្រ… សូមរង់ចាំបន្តិច។',
@@ -621,7 +625,66 @@ async function poll() {
   }
 }
 
+// ---------------------------------------------------------------- save the QR as a photo
+// A white card with the QR, amount and order, so it can be scanned from the gallery in ABA Mobile.
+async function qrPicture() {
+  const o = state.order;
+  const img = $('#qr-img');
+  await img.decode().catch(() => {});
+  const W = 640, pad = 48, q = 480;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = pad + 44 + q + 170;
+  const g = c.getContext('2d');
+  const font = (w, px) => `${w} ${px}px system-ui, "Segoe UI", Roboto, "Noto Sans Khmer", "Khmer OS", sans-serif`;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height);
+  g.fillStyle = '#e1251b'; g.fillRect(0, 0, W, 10);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#111'; g.font = font(800, 30);
+  g.fillText($('#shop-name').textContent.trim() || 'Kheang Top Up', W / 2, pad + 22);
+  g.imageSmoothingEnabled = false;
+  g.drawImage(img, (W - q) / 2, pad + 44, q, q);
+  let y = pad + 44 + q + 58;
+  g.font = font(800, 46); g.fillStyle = '#111';
+  g.fillText(fmtUsd(o.amount_cents), W / 2, y);
+  y += 40; g.font = font(500, 22); g.fillStyle = '#444';
+  g.fillText(`${fmtNum(o.diamonds)} ${t('diamonds')} → ${o.nickname} (${o.player_id})`, W / 2, y, W - 40);
+  y += 34; g.font = font(500, 18); g.fillStyle = '#888';
+  g.fillText(`${t('order_ref')}: ${o.ref}`, W / 2, y, W - 40);
+  return new Promise((ok, bad) => c.toBlob((b) => (b ? ok(b) : bad(new Error('toBlob'))), 'image/png'));
+}
+
+$('#save-qr').addEventListener('click', async () => {
+  const o = state.order;
+  if (!o?.qr_image) return;
+  const btn = $('#save-qr');
+  btn.disabled = true;
+  try {
+    const blob = await qrPicture();
+    const name = `KHQR-${o.ref || 'order'}.png`;
+    const file = new File([blob], name, { type: 'image/png' });
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    // Phones: the share sheet has "Save image" (iPhone) / save to Photos; elsewhere a normal download.
+    if (mobile && navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); $('#save-msg').hidden = false; return; }
+      catch (err) { if (err.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    $('#save-msg').hidden = false;
+  } catch (err) {
+    console.warn('save QR', err); // the customer can still long-press the QR to save it
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 function resetShop() {
+  $('#save-msg').hidden = true;
   clearInterval(state.pollTimer);
   clearInterval(state.tickTimer);
   localStorage.removeItem('order');

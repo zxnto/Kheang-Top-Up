@@ -364,6 +364,14 @@ body.km .save { font-style: normal; font-family: var(--font); font-size: .78rem;
 .timer b { color: var(--gold); font-variant-numeric: tabular-nums; }
 .waiting { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text); }
 #deeplink { margin-top: 6px; }
+/* Save QR: outlined gold, under the QR */
+.btn-save {
+  margin: 0 0 6px; padding: 10px 20px; font-size: .95rem;
+  background: rgba(255, 204, 51, .08); color: var(--gold); border: 1.5px solid var(--gold);
+  box-shadow: none;
+}
+.btn-save:active:not(:disabled) { box-shadow: none; }
+.save-msg { max-width: 340px; margin: 0 auto 10px; }
 .ref { margin: 22px 0 0; color: var(--muted); font-size: .85rem; }
 .ref code { color: var(--text); user-select: all; }
 .claim { font-weight: 800; color: var(--gold); }
