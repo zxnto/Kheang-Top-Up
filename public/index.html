@@ -5,154 +5,212 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kheang Top Up</title>
   <meta name="description" content="Top up RLD diamonds instantly. Pay with ABA KHQR.">
-  <meta name="theme-color" content="#0b0607">
+  <meta name="theme-color" content="#141416">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/" aria-label="Home">
-      <img src="/logo.png" alt="" width="40" height="40" class="logo">
-      <span id="shop-name" class="brand-name">Kheang <em>Top Up</em></span>
-    </a>
-    <nav class="nav" aria-label="Menu">
-      <a href="#shop" data-t="nav_topup"></a>
-      <a href="#how" data-t="nav_how"></a>
-      <a id="nav-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span data-t="nav_help"></span></a>
-    </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="km">ខ្មែរ</button>
+    <div class="top-in">
+      <a class="brand" href="/" aria-label="Home">
+        <img src="/logo.png" alt="" width="34" height="34" class="logo">
+        <span id="shop-name" class="brand-name">Kheang <em>Top Up</em></span>
+      </a>
+      <nav class="nav" aria-label="Menu">
+        <a href="#shop" class="on" data-t="nav_topup"></a>
+        <a href="#how" data-t="nav_how"></a>
+        <a id="nav-help" href="#" target="_blank" rel="noopener" hidden data-t="nav_help"></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="km">ខ្មែរ</button>
+      </div>
     </div>
   </header>
 
-  <!-- Banner (full width) -->
+  <!-- Banner -->
   <section class="hero">
     <div class="hero-in">
-      <img class="hero-logo" src="/rld-logo.jpg" alt="RLD · Rule Last Drop" width="640" height="640">
-      <span class="hero-chip">TOP UP</span>
-      <h1><span class="hero-l1 display" data-t="hero_l1"></span><span class="hero-l2 display" data-t="hero_l2"></span></h1>
+      <span class="hero-chip"><span class="dot" aria-hidden="true">◆</span> Rule Last Drop <span class="sep">/</span> <span data-t="topup_center"></span></span>
+      <h1><span class="hero-l1" data-t="hero_l1"></span><span class="hero-l2" data-t="hero_l2"></span></h1>
       <p class="hero-sub" data-t="hero_sub"></p>
-      <div class="hero-deal" id="hero-deal" hidden><img src="/diamond.svg" alt="" width="26" height="26"><b id="deal-qty"></b><span id="deal-price"></span></div>
-      <div class="hero-btns">
-        <a class="hb hb-main" href="#shop"><span data-t="hero_cta"></span> <span aria-hidden="true">↓</span></a>
-        <a class="hb hb-alt" href="#how" data-t="hero_how"></a>
-      </div>
+      <a class="btn btn-main hero-cta" href="#shop"><span data-t="hero_cta"></span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
   <main>
+    <p class="crumbs"><span data-t="topup_center"></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rule Last Drop</b></p>
 
     <!-- Order form -->
-    <div id="shop">
-      <!-- Seller key: optional (seller discount); required only with KEY_REQUIRED=1 -->
-      <section class="card" id="key-card" hidden>
-        <h2><span class="num">1</span><span data-t="step_key"></span></h2>
-        <div id="key-entry">
-          <form id="key-form" class="row" novalidate>
-            <input id="seller-key" type="password" autocomplete="off" spellcheck="false" maxlength="40" data-tp="key_ph" aria-label="Seller key">
-            <button class="btn" type="submit" id="key-btn" data-t="unlock"></button>
+    <div id="shop" class="layout">
+      <div class="col-main">
+        <section class="card">
+          <div class="card-head"><span class="num">01</span><div><h2 data-t="step1"></h2><p data-t="player_hint"></p></div></div>
+          <form id="player-form" class="row" novalidate>
+            <label class="field">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="player-id" inputmode="numeric" autocomplete="off" maxlength="12" data-tp="player_ph" aria-label="Player ID">
+            </label>
+            <button class="btn btn-ghost" type="submit" id="check-btn" data-t="check"></button>
           </form>
-          <label class="check key-remember"><input type="checkbox" id="remember"> <span data-t="remember"></span></label>
-          <p class="hint" data-t="key_hint"></p>
-        </div>
-        <div id="key-ok" class="key-ok" hidden>
-          <div><span class="muted" data-t="seller"></span> <b id="k-name"></b> <span class="pill" id="k-discount"></span></div>
-          <button type="button" class="link-btn" id="key-change" data-t="change_key"></button>
-        </div>
-        <p id="key-result" class="result bad" hidden></p>
-      </section>
+          <p id="player-result" class="result" hidden></p>
+        </section>
 
-      <section class="card">
-        <h2><span class="num">1</span><span data-t="step1"></span></h2>
-        <form id="player-form" class="row" novalidate>
-          <input id="player-id" inputmode="numeric" autocomplete="off" maxlength="12" data-tp="player_ph" aria-label="Player ID">
-          <button class="btn" type="submit" id="check-btn" data-t="check"></button>
-        </form>
-        <p class="hint" data-t="player_hint"></p>
-        <p id="player-result" class="result" hidden></p>
-      </section>
+        <section class="card">
+          <div class="card-head"><span class="num">02</span><div><h2 data-t="step2"></h2><p data-t="step2_sub"></p></div></div>
+          <div class="packs-wrap"><div id="packs" class="packs" role="radiogroup"></div></div>
+        </section>
 
-      <section class="card">
-        <h2><span class="num">2</span><span data-t="step2"></span></h2>
-        <div id="packs" class="packs" role="radiogroup"></div>
-      </section>
+        <!-- Seller key: optional (seller discount); required only with KEY_REQUIRED=1 -->
+        <details class="card key-card" id="key-card" hidden>
+          <summary>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 8-8m-3 3 2 2m-4 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <b data-t="key_q"></b><span class="muted" id="key-tag" data-t="key_opt"></span>
+            <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="key-body">
+            <div id="key-entry">
+              <form id="key-form" class="row" novalidate>
+                <label class="field"><input id="seller-key" type="password" autocomplete="off" spellcheck="false" maxlength="40" data-tp="key_ph" aria-label="Seller key"></label>
+                <button class="btn btn-ghost" type="submit" id="key-btn" data-t="unlock"></button>
+              </form>
+              <label class="check"><input type="checkbox" id="remember"> <span data-t="remember"></span></label>
+              <p class="hint" data-t="key_hint"></p>
+            </div>
+            <div id="key-ok" class="key-ok" hidden>
+              <div><span class="muted" data-t="seller"></span> <b id="k-name"></b> <span class="pill" id="k-discount"></span></div>
+              <button type="button" class="link-btn" id="key-change" data-t="change_key"></button>
+            </div>
+            <p id="key-result" class="result bad" hidden></p>
+          </div>
+        </details>
+      </div>
 
-      <section class="card">
-        <h2><span class="num">3</span><span data-t="step3"></span></h2>
-        <dl class="summary">
-          <div><dt data-t="sum_player"></dt><dd id="sum-player">—</dd></div>
-          <div><dt data-t="sum_pack"></dt><dd id="sum-pack">—</dd></div>
-          <div id="sum-store-row" hidden><dt data-t="store_price"></dt><dd><s id="sum-store" class="was"></s></dd></div>
-          <div id="sum-save-row" hidden><dt data-t="you_save"></dt><dd id="sum-save" class="save-amt"></dd></div>
-          <div class="total-row"><dt data-t="sum_total"></dt><dd id="sum-total" class="total">—</dd></div>
-        </dl>
-        <button class="btn btn-pay" id="pay-btn" disabled><img id="pay-icon" src="/khqr.svg" alt="" width="22" height="22"><span id="pay-label" data-t="pay"></span></button>
-        <p id="need-key" class="notice" hidden data-t="need_key"></p>
-        <p id="pay-off" class="notice" hidden data-t="payments_unavailable"></p>
-        <p id="pay-error" class="error" hidden></p>
-        <p id="send-msg" hidden></p>
-      </section>
+      <aside class="col-side">
+        <section class="card summary-card">
+          <div class="card-head"><span class="num">03</span><div><h2 data-t="step3"></h2></div></div>
+          <dl class="summary">
+            <div><dt data-t="sum_player"></dt><dd id="sum-player">—</dd></div>
+            <div><dt data-t="sum_pack"></dt><dd id="sum-pack">—</dd></div>
+            <div id="sum-save-row" class="save-row" hidden><dt id="sum-save-label" data-t="pack_savings"></dt><dd id="sum-save"></dd></div>
+            <div class="total-row"><dt data-t="sum_total"></dt><dd id="sum-total" class="total">—</dd></div>
+          </dl>
+          <button class="btn btn-main btn-pay" id="pay-btn" disabled>
+            <svg id="pay-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span id="pay-label" data-t="pay"></span>
+          </button>
+          <p class="secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="foot"></span></p>
+          <p id="need-key" class="notice" hidden data-t="need_key"></p>
+          <p id="pay-off" class="notice" hidden data-t="payments_unavailable"></p>
+          <p id="pay-error" class="error" hidden></p>
+          <p id="send-msg" hidden></p>
+        </section>
+
+        <section class="mail-card">
+          <span class="mail-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <div><b data-t="claim_title"></b><p data-t="claim_sub"></p></div>
+        </section>
+      </aside>
     </div>
 
     <!-- Payment / result -->
-    <section id="checkout" class="card checkout" hidden>
-      <div id="co-pending" hidden>
-        <h2 data-t="scan_title"></h2>
-        <p class="muted" data-t="scan_sub"></p>
-        <div class="qr-wrap"><img id="qr-img" alt="KHQR"></div>
-        <div><button type="button" class="btn btn-save" id="save-qr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="save_qr"></span></button></div>
-        <p class="hint save-msg" id="save-msg" hidden data-t="save_qr_done"></p>
-        <p class="amount" id="co-amount"></p>
-        <p class="muted" id="co-what"></p>
-        <p class="timer"><span data-t="expires_in"></span> <b id="co-timer">--:--</b></p>
-        <p class="waiting"><span class="spinner"></span><span id="co-waiting" data-t="waiting"></span></p>
-        <a class="btn" id="deeplink" hidden data-t="open_aba"></a>
-        <button class="link-btn" id="cancel-btn" data-t="cancel"></button>
+    <section id="checkout" class="checkout" hidden>
+      <div class="co-top">
+        <span class="co-stage" id="co-stage"></span>
       </div>
+      <ol class="steps" id="co-steps">
+        <li><span data-t="st_order"></span></li>
+        <li><span data-t="st_payment"></span></li>
+        <li><span data-t="st_delivery"></span></li>
+      </ol>
 
-      <div id="co-paid" hidden>
-        <div class="big-icon"><span class="spinner big"></span></div>
-        <h2 data-t="paid_title"></h2>
-        <p class="muted" data-t="paid_sub"></p>
+      <div class="co-card">
+        <div id="co-pending" hidden>
+          <h2 data-t="scan_title"></h2>
+          <p class="muted center" data-t="scan_sub"></p>
+          <div class="pay-box">
+            <div class="pay-box-top">
+              <div><span class="label" data-t="amount_due"></span><b class="amount" id="co-amount"></b></div>
+              <span class="expires"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="expires_in"></span> <b id="co-timer">--:--</b></span>
+            </div>
+            <div class="qr-frame">
+              <div class="qr-head">KHQR</div>
+              <img id="qr-img" alt="KHQR">
+            </div>
+            <p class="waiting"><span class="spinner"></span><span id="co-waiting" data-t="waiting"></span></p>
+          </div>
+          <dl class="co-rows">
+            <div><dt data-t="sum_player"></dt><dd id="co-player"></dd></div>
+            <div><dt data-t="sum_pack"></dt><dd id="co-pack"></dd></div>
+          </dl>
+          <div class="co-btns">
+            <button type="button" class="btn btn-dark" id="save-qr"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="save_qr"></span></button>
+            <a class="btn btn-main" id="deeplink" hidden><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="open_aba"></span></a>
+          </div>
+          <p class="hint center" id="save-msg" hidden data-t="save_qr_done"></p>
+          <div class="co-foot">
+            <span><span data-t="ref_short"></span> <span class="co-ref"></span></span>
+            <button type="button" class="link-btn" id="cancel-btn" data-t="cancel_order"></button>
+          </div>
+        </div>
+
+        <div id="co-paid" hidden>
+          <div class="big-icon"><span class="spinner big"></span></div>
+          <h2 data-t="paid_title"></h2>
+          <p class="muted center" data-t="paid_sub"></p>
+          <p class="ref-line"><span data-t="order_ref"></span>: <code class="co-ref"></code></p>
+        </div>
+
+        <div id="co-delivered" hidden>
+          <div class="big-icon ok"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2 class="big" data-t="done_title"></h2>
+          <p class="muted center" id="done-text"></p>
+          <dl class="co-rows boxed">
+            <div><dt data-t="amount_paid"></dt><dd id="done-amount"></dd></div>
+            <div><dt data-t="pay_method"></dt><dd id="done-method">ABA KHQR</dd></div>
+            <div><dt data-t="order_ref"></dt><dd class="co-ref"></dd></div>
+          </dl>
+          <div class="mail-card">
+            <span class="mail-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <div><b data-t="claim_title"></b><p data-t="done_claim"></p></div>
+          </div>
+          <button class="btn btn-main wide" data-action="new"><span data-t="new_topup"></span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+
+        <div id="co-expired" hidden>
+          <div class="big-icon warn"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h2 data-t="expired_title"></h2>
+          <p class="muted center" data-t="expired_sub"></p>
+          <button class="btn btn-main wide" data-action="new" data-t="try_again"></button>
+          <p class="ref-line"><span data-t="order_ref"></span>: <code class="co-ref"></code></p>
+        </div>
+
+        <div id="co-failed" hidden>
+          <div class="big-icon bad">!</div>
+          <h2 data-t="failed_title"></h2>
+          <p class="muted center" data-t="failed_sub"></p>
+          <p class="ref-line"><span data-t="order_ref"></span>: <code class="co-ref"></code></p>
+          <button class="btn btn-main wide" data-action="new" data-t="new_topup"></button>
+        </div>
       </div>
-
-      <div id="co-delivered" hidden>
-        <div class="big-icon ok">✓</div>
-        <h2 data-t="done_title"></h2>
-        <p id="done-text"></p>
-        <p class="claim" data-t="done_claim"></p>
-        <button class="btn" data-action="new" data-t="new_topup"></button>
-      </div>
-
-      <div id="co-expired" hidden>
-        <div class="big-icon warn">⏱</div>
-        <h2 data-t="expired_title"></h2>
-        <p class="muted" data-t="expired_sub"></p>
-        <button class="btn" data-action="new" data-t="try_again"></button>
-      </div>
-
-      <div id="co-failed" hidden>
-        <div class="big-icon bad">!</div>
-        <h2 data-t="failed_title"></h2>
-        <p class="muted" data-t="failed_sub"></p>
-        <button class="btn" data-action="new" data-t="new_topup"></button>
-      </div>
-
-      <p class="ref"><span data-t="order_ref"></span>: <code id="co-ref"></code></p>
     </section>
 
     <section class="how" id="how">
-      <h2 data-t="how_title"></h2>
+      <div class="how-head"><h2 data-t="how_title"></h2><span class="how-tag" data-t="how_tag"></span></div>
       <ol>
-        <li data-t="how1"></li>
-        <li data-t="how2"></li>
-        <li data-t="how3"></li>
+        <li><span class="how-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h3m-3 3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b data-t="how1_t"></b><p data-t="how1"></p></div></li>
+        <li><span class="how-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b data-t="how2_t"></b><p data-t="how2"></p></div></li>
+        <li><span class="how-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b data-t="how3_t"></b><p data-t="how3"></p></div></li>
       </ol>
     </section>
   </main>
 
-  <footer class="foot"><span id="foot-name">Kheang Top Up</span> · <span data-t="foot"></span></footer>
+  <footer class="foot">
+    <div class="foot-in">
+      <b id="foot-name">Kheang Top Up</b>
+      <span class="secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="foot"></span></span>
+    </div>
+  </footer>
   <script src="/app.js" type="module"></script>
 </body>
 </html>

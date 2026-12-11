@@ -1,10 +1,10 @@
 // Storefront: check Player ID -> pick pack -> pay KHQR -> diamonds delivered.
 const T = {
   en: {
-    hero_l1: 'Top up diamonds',
-    hero_l2: 'for Rule Last Drop',
-    hero_sub: 'Enter your Player ID, pick a pack and pay with ABA KHQR. Diamonds arrive in your in-game Mail.',
-    hero_cta: 'Top up now',
+    hero_l1: 'Top up',
+    hero_l2: 'Diamonds.',
+    hero_sub: 'Buy diamonds for Rule Last Drop. Pay with ABA KHQR and claim your diamonds in your in-game Mail.',
+    hero_cta: 'Start top-up',
     hero_how: 'How it works',
     nav_topup: 'Top up',
     nav_how: 'How it works',
@@ -14,18 +14,18 @@ const T = {
     perk3: 'Cheaper than the store',
     step1: 'Enter your Player ID',
     player_ph: 'Player ID, e.g. 100003',
-    player_hint: 'Find it in the game: open your Profile.',
-    check: 'Check',
+    player_hint: 'Find your ID in your Rule Last Drop profile.',
+    check: 'Verify ID',
     checking: 'Checking…',
     player_ok: 'Player',
     player_not_found: 'No player has this ID. Please check it again.',
     bad_player_id: 'A Player ID is numbers only.',
-    step2: 'Choose a pack',
+    step2: 'Choose diamonds',
     diamonds: 'diamonds',
-    step3: 'Pay',
+    step3: 'Order summary',
     sum_player: 'Player',
-    sum_pack: 'Pack',
-    sum_total: 'You pay',
+    sum_pack: 'Diamond pack',
+    sum_total: 'Total to pay',
     store_price: 'Regular price',
     you_save: 'You save',
     save_tag: (a) => `Save ${a}`,
@@ -36,8 +36,8 @@ const T = {
     need_player: 'Check your Player ID first.',
     need_pack: 'Choose a pack.',
     scan_title: 'Scan to pay',
-    scan_sub: 'Scan with ABA Mobile or any banking app that takes KHQR.',
-    expires_in: 'QR expires in',
+    scan_sub: 'Scan with ABA Mobile or another banking app that supports KHQR.',
+    expires_in: 'Expires in',
     waiting: 'Waiting for your payment…',
     open_aba: 'Open ABA Mobile',
     save_qr: 'Save QR',
@@ -47,7 +47,7 @@ const T = {
     paid_sub: 'Sending your diamonds… this takes a few seconds.',
     done_title: 'Diamonds sent!',
     done_text: (o) => `${fmtNum(o.diamonds)} diamonds were sent to ${o.nickname} (${o.player_id}).`,
-    done_claim: 'Open Mail in the game and tap Claim.',
+    done_claim: 'Open Rule Last Drop, go to Mail, and tap Claim on the delivery message.',
     new_topup: 'New top-up',
     expired_title: 'QR code expired',
     expired_sub: 'No money was taken. You can start again.',
@@ -56,9 +56,9 @@ const T = {
     failed_sub: 'Your payment is safe. Contact us with the order ref below and we will send your diamonds or refund you.',
     order_ref: 'Order ref',
     how_title: 'How it works',
-    how1: 'Enter your Player ID and check that the name is yours.',
-    how2: 'Choose a pack and scan the KHQR with your banking app.',
-    how3: 'Diamonds arrive in your in-game Mail right away. Tap Claim.',
+    how1: 'Enter your Player ID and confirm the nickname matches your account.',
+    how2: 'Choose your diamonds and scan the KHQR with a supported banking app.',
+    how3: 'Open Mail in Rule Last Drop and tap Claim on the delivery message.',
     foot: 'Secure payment by ABA PayWay',
     slow_down: 'Too many tries. Please wait a minute and try again.',
     payments_unavailable: 'Online payment is not open yet. Please come back soon.',
@@ -95,12 +95,39 @@ const T = {
     key_hint_opt: 'Sellers: enter your key to get your discount. No key? You can still buy at the normal store price.',
     perk3_opt: 'Seller discounts with a key',
     foot_aba: 'Secure payment with ABA KHQR',
+    topup_center: 'Top-up center',
+    verified: 'Verified',
+    verified_note: 'Make sure this is your account.',
+    step2_sub: 'Select one pack. All prices are in USD.',
+    pack_savings: 'Pack savings',
+    key_q: 'Have a seller key?',
+    key_opt: 'Optional',
+    key_req: 'Required to buy',
+    claim_title: 'Claim in your in-game Mail',
+    claim_sub: 'After payment, open Rule Last Drop and tap Claim in Mail.',
+    how_tag: '3 steps to claim',
+    how1_t: 'Verify your account',
+    how2_t: 'Pick a pack and pay',
+    how3_t: 'Claim your diamonds',
+    st_order: 'Order',
+    st_payment: 'Payment',
+    st_delivery: 'Delivery',
+    stage_pending: 'Checkout',
+    stage_paid: 'Sending',
+    stage_delivered: 'Order complete',
+    stage_expired: 'Order closed',
+    stage_failed: 'Needs help',
+    amount_due: 'Amount due',
+    ref_short: 'Ref.',
+    cancel_order: 'Cancel order',
+    amount_paid: 'Amount paid',
+    pay_method: 'Payment method',
   },
   km: {
-    hero_l1: 'បញ្ចូលពេជ្រ',
-    hero_l2: 'សម្រាប់ Rule Last Drop',
-    hero_sub: 'បញ្ចូល Player ID ជ្រើសរើសកញ្ចប់ ហើយបង់តាម ABA KHQR។ ពេជ្រចូលប្រអប់សំបុត្រក្នុងហ្គេម។',
-    hero_cta: 'បញ្ចូលឥឡូវនេះ',
+    hero_l1: 'បញ្ចូល',
+    hero_l2: 'ពេជ្រ',
+    hero_sub: 'ទិញពេជ្រសម្រាប់ Rule Last Drop។ បង់តាម ABA KHQR ហើយទទួលពេជ្រក្នុង Mail ក្នុងហ្គេម។',
+    hero_cta: 'ចាប់ផ្ដើមបញ្ចូល',
     hero_how: 'របៀបបញ្ចូល',
     nav_topup: 'បញ្ចូល',
     nav_how: 'របៀបបញ្ចូល',
@@ -110,18 +137,18 @@ const T = {
     perk3: 'ថោកជាងតម្លៃហាង',
     step1: 'បញ្ចូល Player ID របស់អ្នក',
     player_ph: 'Player ID ឧ. 100003',
-    player_hint: 'រកមើលក្នុងហ្គេម៖ បើក Profile របស់អ្នក។',
-    check: 'ពិនិត្យ',
+    player_hint: 'រក ID របស់អ្នកនៅក្នុង Profile ក្នុងហ្គេម Rule Last Drop។',
+    check: 'ផ្ទៀងផ្ទាត់ ID',
     checking: 'កំពុងពិនិត្យ…',
     player_ok: 'អ្នកលេង',
     player_not_found: 'រកមិនឃើញអ្នកលេងដែលមាន ID នេះទេ។ សូមពិនិត្យម្ដងទៀត។',
     bad_player_id: 'Player ID មានតែលេខប៉ុណ្ណោះ។',
-    step2: 'ជ្រើសរើសកញ្ចប់',
+    step2: 'ជ្រើសរើសពេជ្រ',
     diamonds: 'ពេជ្រ',
-    step3: 'បង់ប្រាក់',
+    step3: 'សង្ខេបការបញ្ជាទិញ',
     sum_player: 'អ្នកលេង',
-    sum_pack: 'កញ្ចប់',
-    sum_total: 'ត្រូវបង់',
+    sum_pack: 'កញ្ចប់ពេជ្រ',
+    sum_total: 'សរុបត្រូវបង់',
     store_price: 'តម្លៃធម្មតា',
     you_save: 'សន្សំបាន',
     save_tag: (a) => `សន្សំ ${a}`,
@@ -132,8 +159,8 @@ const T = {
     need_player: 'សូមពិនិត្យ Player ID ជាមុនសិន។',
     need_pack: 'សូមជ្រើសរើសកញ្ចប់។',
     scan_title: 'ស្កេនដើម្បីបង់ប្រាក់',
-    scan_sub: 'ស្កេនជាមួយ ABA Mobile ឬកម្មវិធីធនាគារណាមួយដែលទទួល KHQR។',
-    expires_in: 'QR ផុតកំណត់ក្នុង',
+    scan_sub: 'ស្កេនជាមួយ ABA Mobile ឬកម្មវិធីធនាគារផ្សេងទៀតដែលទទួល KHQR។',
+    expires_in: 'ផុតកំណត់ក្នុង',
     waiting: 'កំពុងរង់ចាំការបង់ប្រាក់របស់អ្នក…',
     open_aba: 'បើក ABA Mobile',
     save_qr: 'រក្សាទុក QR',
@@ -143,7 +170,7 @@ const T = {
     paid_sub: 'កំពុងផ្ញើពេជ្រ… សូមរង់ចាំបន្តិច។',
     done_title: 'បានផ្ញើពេជ្ររួចរាល់!',
     done_text: (o) => `ពេជ្រ ${fmtNum(o.diamonds)} ត្រូវបានផ្ញើទៅ ${o.nickname} (${o.player_id})។`,
-    done_claim: 'សូមបើក Mail ក្នុងហ្គេម ហើយចុច Claim។',
+    done_claim: 'បើក Rule Last Drop ចូល Mail ហើយចុច Claim លើសារផ្ញើពេជ្រ។',
     new_topup: 'បញ្ចូលម្ដងទៀត',
     expired_title: 'QR កូដបានផុតកំណត់',
     expired_sub: 'មិនមានការកាត់ប្រាក់ទេ។ អ្នកអាចចាប់ផ្ដើមម្ដងទៀត។',
@@ -152,9 +179,9 @@ const T = {
     failed_sub: 'ប្រាក់របស់អ្នកមិនបាត់ទេ។ សូមទាក់ទងមកយើងជាមួយលេខបញ្ជាទិញខាងក្រោម យើងនឹងផ្ញើពេជ្រ ឬសងប្រាក់វិញ។',
     order_ref: 'លេខបញ្ជាទិញ',
     how_title: 'របៀបបញ្ចូល',
-    how1: 'បញ្ចូល Player ID ហើយពិនិត្យថាឈ្មោះត្រឹមត្រូវជារបស់អ្នក។',
-    how2: 'ជ្រើសរើសកញ្ចប់ ហើយស្កេន KHQR ជាមួយកម្មវិធីធនាគាររបស់អ្នក។',
-    how3: 'ពេជ្រចូលប្រអប់សំបុត្រក្នុងហ្គេមភ្លាមៗ។ ចុច Claim។',
+    how1: 'បញ្ចូល Player ID ហើយពិនិត្យថាឈ្មោះត្រូវនឹងគណនីរបស់អ្នក។',
+    how2: 'ជ្រើសរើសពេជ្រ ហើយស្កេន KHQR ជាមួយកម្មវិធីធនាគារ។',
+    how3: 'បើក Mail ក្នុង Rule Last Drop ហើយចុច Claim លើសារផ្ញើពេជ្រ។',
     foot: 'ការបង់ប្រាក់មានសុវត្ថិភាពដោយ ABA PayWay',
     slow_down: 'ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំមួយនាទី រួចព្យាយាមម្ដងទៀត។',
     payments_unavailable: 'ការបង់ប្រាក់តាមអនឡាញមិនទាន់បើកនៅឡើយទេ។ សូមត្រឡប់មកវិញឆាប់ៗនេះ។',
@@ -189,6 +216,33 @@ const T = {
     key_hint_opt: 'អ្នកលក់៖ បញ្ចូលកូដរបស់អ្នក ដើម្បីទទួលបានការបញ្ចុះតម្លៃ។ គ្មានកូដ? អ្នកនៅតែអាចទិញតាមតម្លៃហាងធម្មតា។',
     perk3_opt: 'បញ្ចុះតម្លៃសម្រាប់អ្នកលក់ដែលមានកូដ',
     foot_aba: 'បង់ប្រាក់ដោយសុវត្ថិភាពតាម ABA KHQR',
+    topup_center: 'មជ្ឈមណ្ឌលបញ្ចូល',
+    verified: 'បានផ្ទៀងផ្ទាត់',
+    verified_note: 'សូមប្រាកដថានេះជាគណនីរបស់អ្នក។',
+    step2_sub: 'ជ្រើសរើសកញ្ចប់មួយ។ តម្លៃទាំងអស់គិតជាដុល្លារ។',
+    pack_savings: 'សន្សំបានពីកញ្ចប់',
+    key_q: 'មានកូដអ្នកលក់មែនទេ?',
+    key_opt: 'មិនចាំបាច់',
+    key_req: 'ត្រូវការដើម្បីទិញ',
+    claim_title: 'ទទួលពេជ្រក្នុង Mail ក្នុងហ្គេម',
+    claim_sub: 'បន្ទាប់ពីបង់ប្រាក់ បើក Rule Last Drop ហើយចុច Claim ក្នុង Mail។',
+    how_tag: 'ទទួលបានក្នុង ៣ ជំហាន',
+    how1_t: 'ផ្ទៀងផ្ទាត់គណនី',
+    how2_t: 'ជ្រើសកញ្ចប់ ហើយបង់ប្រាក់',
+    how3_t: 'ទទួលពេជ្ររបស់អ្នក',
+    st_order: 'បញ្ជាទិញ',
+    st_payment: 'បង់ប្រាក់',
+    st_delivery: 'ផ្ញើពេជ្រ',
+    stage_pending: 'ការទូទាត់',
+    stage_paid: 'កំពុងផ្ញើ',
+    stage_delivered: 'បញ្ជាទិញរួចរាល់',
+    stage_expired: 'បញ្ជាទិញបានបិទ',
+    stage_failed: 'ត្រូវការជំនួយ',
+    amount_due: 'ទឹកប្រាក់ត្រូវបង់',
+    ref_short: 'លេខ',
+    cancel_order: 'បោះបង់ការបញ្ជាទិញ',
+    amount_paid: 'ទឹកប្រាក់បានបង់',
+    pay_method: 'វិធីបង់ប្រាក់',
   },
 };
 
@@ -284,7 +338,8 @@ function renderPlayer() {
     el.hidden = false;
     el.className = 'result ok';
     el.innerHTML = '';
-    el.append(`✓ ${t('player_ok')}: `, Object.assign(document.createElement('b'), { textContent: state.player.nickname }), ` (${state.player.id})`);
+    const v = Object.assign(document.createElement('span'), { className: 'v', textContent: `${t('verified')}: ${state.player.nickname}` });
+    el.append(v, Object.assign(document.createElement('span'), { className: 'sep', textContent: '·' }), t('verified_note'));
   } else if (playerMsg) {
     el.hidden = false;
     el.className = 'result bad';
@@ -332,33 +387,23 @@ $('#player-form').addEventListener('submit', async (e) => {
 
 // ---------------------------------------------------------------- step 2: packs
 function renderPacks() {
-  renderDeal();
   const box = $('#packs');
   box.innerHTML = '';
   state.packs.forEach((p) => {
     const b = document.createElement('button');
     b.type = 'button';
     const best = p.diamonds === Math.max(...state.packs.map((x) => x.diamonds)) && state.packs.length > 1;
-    b.className = 'pack' + (best ? ' best' : '');
+    b.className = 'pack';
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', state.pack?.id === p.id);
     b.setAttribute('aria-label', `${fmtNum(p.diamonds)} ${t('diamonds')}, ${fmtUsd(p.price_cents)}`);
     const reg = regularCents(p);
-    b.innerHTML = `${best ? '<span class="best-tag"></span>' : ''}${reg ? '<span class="save"></span>' : ''}
-      <span class="gem" aria-hidden="true"><img src="/packs/${packIcon(p.diamonds)}.png" alt=""></span>
-      <span class="info" aria-hidden="true">
-        <span class="qty${p.diamonds >= 1000000 ? " long" : ""}"><img src="/diamond.svg" alt=""><span class="n"></span></span>
-        <span class="price-row"><span class="price"></span>${reg ? '<s class="was"></s>' : ''}</span>
-        <span class="rate"></span>
-      </span>`;
-    if (best) b.querySelector('.best-tag').textContent = '♛ ' + t('best_value');
-    if (reg) {
-      b.querySelector('.save').textContent = t('save_tag', fmtSave(reg - p.price_cents));
-      b.querySelector('.was').textContent = fmtUsd(reg);
-    }
-    b.querySelector('.n').textContent = fmtNum(p.diamonds);
+    b.innerHTML = `<img class="ico" src="/packs/${packIcon(p.diamonds)}.png" alt="" aria-hidden="true"><span class="radio" aria-hidden="true"></span>
+      <span class="qty" aria-hidden="true"></span>
+      <span class="bottom" aria-hidden="true"><span class="price"></span><span class="tag${best ? ' best' : ''}"></span></span>`;
+    b.querySelector('.qty').textContent = fmtNum(p.diamonds);
     b.querySelector('.price').textContent = fmtUsd(p.price_cents);
-    b.querySelector('.rate').textContent = t('per_usd', fmtNum(Math.round(p.diamonds / (p.price_cents / 100))));
+    b.querySelector('.tag').textContent = best ? t('best_value') : reg ? t('save_tag', fmtSave(reg - p.price_cents)) : '';
     b.addEventListener('click', () => {
       state.pack = p;
       state.sendMsg = null;
@@ -368,14 +413,6 @@ function renderPacks() {
     });
     box.append(b);
   });
-}
-
-function renderDeal() {
-  const big = state.packs.reduce((a, b) => (!a || b.diamonds > a.diamonds ? b : a), null);
-  $('#hero-deal').hidden = !big;
-  if (!big) return;
-  $('#deal-qty').textContent = fmtNum(big.diamonds);
-  $('#deal-price').textContent = '= ' + fmtUsd(big.price_cents);
 }
 
 async function loadPacks() {
@@ -390,16 +427,15 @@ async function loadPacks() {
 
 // ---------------------------------------------------------------- step 3: pay
 function renderSummary() {
-  $('#sum-player').textContent = state.player ? `${state.player.nickname} (${state.player.id})` : '—';
+  $('#sum-player').textContent = state.player ? `${state.player.nickname} · ${state.player.id}` : '—';
   $('#sum-pack').textContent = state.pack ? `${fmtNum(state.pack.diamonds)} ${t('diamonds')}` : '—';
   const total = $('#sum-total');
   total.textContent = state.pack ? fmtUsd(state.pack.price_cents) : '—';
   const reg = state.pack ? regularCents(state.pack) : 0;
-  $('#sum-store-row').hidden = !reg;
   $('#sum-save-row').hidden = !reg;
   if (reg) {
-    $('#sum-store').textContent = fmtUsd(reg);
-    $('#sum-save').textContent = `${fmtUsd(reg - state.pack.price_cents)} (-${Math.round((1 - state.pack.price_cents / reg) * 100)}%)`;
+    $('#sum-save-label').textContent = t(state.seller ? 'you_save' : 'pack_savings');
+    $('#sum-save').textContent = '−' + fmtUsd(reg - state.pack.price_cents);
   }
   if (!state.busy) $('#pay-label').textContent = t('pay');
   if (state.seller) {
@@ -479,6 +515,7 @@ function renderKey() {
     $('#k-name').textContent = state.seller.name;
     $('#k-discount').textContent = t('discount', state.seller.discount_pct);
   }
+  if (ok || state.keyMsg) $('#key-card').open = true;
   const msg = $('#key-result');
   msg.hidden = !state.keyMsg;
   if (state.keyMsg) msg.textContent = t(state.keyMsg);
@@ -559,6 +596,7 @@ function showOrder(o) {
   state.order = o;
   $('#shop').hidden = true;
   $('#checkout').hidden = false;
+  document.body.classList.add('paying'); // only the checkout on screen
   renderOrder();
   $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   clearInterval(state.pollTimer);
@@ -576,17 +614,28 @@ function renderOrder() {
   const o = state.order;
   const view = { pending: 'pending', paid: 'paid', delivering: 'paid', delivered: 'delivered', expired: 'expired', cancelled: 'expired', failed: 'failed' }[o.status] || 'failed';
   ['pending', 'paid', 'delivered', 'expired', 'failed'].forEach((v) => ($('#co-' + v).hidden = v !== view));
-  $('#co-ref').textContent = o.ref;
+  document.querySelectorAll('.co-ref').forEach((el) => (el.textContent = o.ref));
+  // Progress: Order / Payment / Delivery
+  $('#co-stage').textContent = t('stage_' + view);
+  const at = { pending: 1, expired: 1, paid: 2, failed: 2, delivered: 3 }[view];
+  document.querySelectorAll('#co-steps li').forEach((li, i) => {
+    li.className = i < at ? (view === 'delivered' && i === 2 ? 'done now' : 'done') : i === at ? 'now' : '';
+  });
   if (view === 'pending') {
     if (o.qr_image) $('#qr-img').src = o.qr_image;
     $('#co-amount').textContent = fmtUsd(o.amount_cents);
-    $('#co-what').textContent = `${fmtNum(o.diamonds)} ${t('diamonds')} → ${o.nickname} (${o.player_id})`;
+    $('#co-player').textContent = `${o.nickname} · ${o.player_id}`;
+    $('#co-pack').textContent = `${fmtNum(o.diamonds)} ${t('diamonds')}`;
     const dl = $('#deeplink');
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     dl.hidden = !(o.deeplink && mobile);
     if (o.deeplink) dl.href = o.deeplink;
   }
-  if (view === 'delivered') $('#done-text').textContent = t('done_text', o);
+  if (view === 'delivered') {
+    $('#done-text').textContent = t('done_text', o);
+    $('#done-amount').textContent = fmtUsd(o.amount_cents);
+    $('#done-method').textContent = o.aba ? 'ABA KHQR' : 'ABA PayWay';
+  }
   if (o.aba) {
     $('#co-waiting').textContent = t(o.scanned ? 'scanned' : 'waiting');
   }
@@ -692,6 +741,7 @@ function resetShop() {
   state.order = null;
   $('#checkout').hidden = true;
   $('#shop').hidden = false;
+  document.body.classList.remove('paying');
 }
 
 $('#cancel-btn').addEventListener('click', () => {
@@ -731,11 +781,11 @@ document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListen
   } catch {}
   // Key step first. Only sellers can buy (KEY_REQUIRED=1): seller wording. Otherwise the key is optional.
   const swap = state.keyRequired
-    ? { perk2: 'perk2_key', step3: 'step3_key', how1: 'how1_key', how2: 'how2_key', how3: 'how3_key', foot: 'foot_key' }
-    : { step_key: 'step_key_opt', key_hint: 'key_hint_opt', perk3: 'perk3_opt', foot: 'foot_aba' };
+    ? { key_q: 'step_key', key_opt: 'key_req', how1: 'how1_key', how2: 'how2_key', how3: 'how3_key', foot: 'foot_key' }
+    : { key_hint: 'key_hint_opt', foot: 'foot_aba' };
   document.querySelectorAll('[data-t]').forEach((el) => { if (swap[el.dataset.t]) el.dataset.t = swap[el.dataset.t]; });
   $('#key-card').hidden = false;
-  document.querySelectorAll('#shop > section:not([hidden]) .num').forEach((el, i) => (el.textContent = i + 1));
+  if (state.keyRequired) { $('#key-card').open = true; $('#key-card').classList.add('required'); }
   applyLang();
   await loadPacks();
   if (state.key) {
