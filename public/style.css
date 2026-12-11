@@ -50,7 +50,14 @@ button, input { font: inherit; color: inherit; }
 .nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
 .nav a:hover { color: var(--text); }
 .nav a.on { color: var(--orange); font-weight: 600; }
-.lang { flex: 1 1 0; display: flex; justify-content: flex-end; }
+.top-right { flex: 1 1 0; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.lang { display: flex; }
+.help-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 8px;
+  color: #7cc7f2; background: rgba(42, 171, 238, .1); border: 1px solid rgba(42, 171, 238, .3);
+  text-decoration: none; font-size: .85rem; font-weight: 600; white-space: nowrap;
+}
+.help-btn:hover { background: rgba(42, 171, 238, .18); }
 .lang button {
   border: 1px solid var(--line); background: var(--bg2); color: var(--muted); cursor: pointer;
   padding: 5px 12px; font-size: .82rem; font-weight: 700;
@@ -210,6 +217,22 @@ body.km .card-head h2 { font-size: 1.25rem; }
 .btn-pay { width: 100%; margin-top: 16px; padding: 14px; font-size: 1rem; }
 .secure { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
 
+.help-card {
+  display: flex; gap: 14px; align-items: center; padding: 14px 16px; text-decoration: none;
+  border-radius: var(--radius); background: #15202a; border: 1px solid #22394a; transition: border-color .15s;
+}
+.help-card:hover { border-color: #2aabee; }
+.help-card b { font-size: .92rem; }
+.help-card p { margin: 2px 0 0; color: #a3b4c2; font-size: .84rem; }
+.tg-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #2aabee; color: #fff; }
+.help-go { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: #7cc7f2; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.btn-tg { background: #2aabee; color: #fff; }
+.btn-tg:hover:not(:disabled) { background: #46b8f2; }
+.btn.gap-top { margin-top: 10px; }
+.foot-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.foot-help { display: inline-flex; align-items: center; gap: 6px; color: #7cc7f2; text-decoration: none; font-size: .88rem; }
+.foot-help:hover { text-decoration: underline; }
+
 .mail-card {
   display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px;
   border-radius: var(--radius); background: #172021; border: 1px solid #23302f;
@@ -289,6 +312,9 @@ body.km .co-card h2 { font-size: 1.45rem; }
 @media (max-width: 760px) {
   .top-in { padding: 12px 16px; gap: 12px; }
   .nav { display: none; }
+  .help-btn { padding: 6px 9px; }
+  .help-btn span { display: none; }
+  .help-go .js-help-handle { display: none; }
   .brand-name { font-size: 1.05rem; }
   .hero {
     background:

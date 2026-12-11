@@ -24,7 +24,9 @@ export const config = {
   // 1: only sellers with a key can buy.
   keyRequired: process.env.KEY_REQUIRED === '1',
   // "Help" link in the store header, e.g. https://t.me/yourname (https only; empty = no Help link)
-  helpUrl: /^https:\/\/[^\s"'<>]+$/.test(process.env.HELP_URL || '') ? process.env.HELP_URL : '',
+  // Customer support link (header, sidebar, footer, failed orders). HELP_URL overrides it; HELP_URL=off hides it.
+  helpUrl: process.env.HELP_URL === 'off' ? ''
+    : /^https:\/\/[^\s"'<>]+$/.test(process.env.HELP_URL || '') ? process.env.HELP_URL : 'https://t.me/kheangggg',
   adminPassword: process.env.ADMIN_PASSWORD || '',
   dbFile: path.resolve(ROOT, process.env.DB_FILE || 'data/store.db'),
 

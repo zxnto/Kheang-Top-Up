@@ -116,7 +116,7 @@ running while it waits up to 10 minutes for each ABA payment.
 
 1. Render dashboard → **New → Blueprint** → pick this GitHub repo → **Apply**.
 2. Type the secret values Render asks for: `PUBLIC_URL` (e.g. `https://kheang-top-up.onrender.com`,
-   no slash at the end), `ADMIN_PASSWORD`, `ROSLD_API_KEY`, `ABA_PAY_LINK`, and `HELP_URL` (optional).
+   no slash at the end), `ADMIN_PASSWORD`, `ROSLD_API_KEY`, `ABA_PAY_LINK`. (`HELP_URL` is optional: the store shows https://t.me/kheangggg for support unless you set another link, or `off`.)
 3. ROS LD dashboard: add Render's **outbound IP addresses** (Render → your service → **Connect** →
    Outbound) to the **IP allow-list**.
 4. Your own domain (optional): Render → your service → **Settings → Custom Domains**, then set

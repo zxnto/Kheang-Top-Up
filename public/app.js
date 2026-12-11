@@ -9,6 +9,10 @@ const T = {
     nav_topup: 'Top up',
     nav_how: 'How it works',
     nav_help: 'Help',
+    support: 'Support',
+    help_title: 'Need help?',
+    help_sub: 'Message us on Telegram. We reply as soon as we can.',
+    help_btn: 'Contact us on Telegram',
     perk1: 'Instant delivery',
     perk2: 'Pay with ABA KHQR',
     perk3: 'Cheaper than the store',
@@ -133,6 +137,10 @@ const T = {
     nav_topup: 'បញ្ចូល',
     nav_how: 'របៀបបញ្ចូល',
     nav_help: 'ជំនួយ',
+    support: 'ជំនួយ',
+    help_title: 'ត្រូវការជំនួយ?',
+    help_sub: 'ផ្ញើសារមកយើងតាម Telegram។ យើងនឹងឆ្លើយតបឆាប់ៗ។',
+    help_btn: 'ទាក់ទងយើងតាម Telegram',
     perk1: 'ទទួលបានភ្លាមៗ',
     perk2: 'បង់តាម ABA KHQR',
     perk3: 'ថោកជាងតម្លៃហាង',
@@ -774,7 +782,12 @@ document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListen
     state.payments = shop.payments !== false;
     state.khqr = !!shop.khqr;
     state.keyRequired = shop.key_required === true;
-    if (shop.help_url) { $('#nav-help').href = shop.help_url; $('#nav-help').hidden = false; }
+    // Customer support (your Telegram): every link marked js-help
+    if (shop.help_url) {
+      const handle = (shop.help_url.match(/^https:\/\/t\.me\/([A-Za-z0-9_]+)\/?$/) || [])[1];
+      document.querySelectorAll('.js-help').forEach((el) => { el.href = shop.help_url; el.hidden = false; });
+      document.querySelectorAll('.js-help-handle').forEach((el) => (el.textContent = handle ? '@' + handle : ''));
+    }
     // "Kheang Top Up" -> "Kheang" in white + "Top Up" in red
     const brand = $('#shop-name');
     const m = shop.name.match(/^(.*?)\s*(top\s*up.*)$/i);

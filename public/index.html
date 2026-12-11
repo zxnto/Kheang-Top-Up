@@ -19,11 +19,13 @@
       <nav class="nav" aria-label="Menu">
         <a href="#shop" class="on" data-t="nav_topup"></a>
         <a href="#how" data-t="nav_how"></a>
-        <a id="nav-help" href="#" target="_blank" rel="noopener" hidden data-t="nav_help"></a>
       </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="km">ខ្មែរ</button>
+      <div class="top-right">
+        <a class="help-btn js-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span data-t="support"></span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="km">ខ្មែរ</button>
+        </div>
       </div>
     </div>
   </header>
@@ -106,6 +108,12 @@
           <p id="pay-error" class="error" hidden></p>
           <p id="send-msg" hidden></p>
         </section>
+
+        <a class="help-card js-help" href="#" target="_blank" rel="noopener" hidden>
+          <span class="tg-ico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg></span>
+          <div><b data-t="help_title"></b><p data-t="help_sub"></p></div>
+          <span class="help-go"><span class="js-help-handle"></span><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
 
         <section class="mail-card">
           <span class="mail-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
@@ -191,7 +199,8 @@
           <h2 data-t="failed_title"></h2>
           <p class="muted center" data-t="failed_sub"></p>
           <p class="ref-line"><span data-t="order_ref"></span>: <code class="co-ref"></code></p>
-          <button class="btn btn-main wide" data-action="new" data-t="new_topup"></button>
+          <a class="btn btn-tg wide js-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span data-t="help_btn"></span></a>
+          <button class="btn btn-dark wide gap-top" data-action="new" data-t="new_topup"></button>
         </div>
       </div>
     </section>
@@ -208,7 +217,7 @@
 
   <footer class="foot">
     <div class="foot-in">
-      <b id="foot-name">Kheang Top Up</b>
+      <span class="foot-left"><b id="foot-name">Kheang Top Up</b><a class="foot-help js-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span>Telegram</span> <span class="js-help-handle"></span></a></span>
       <span class="secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="foot"></span></span>
     </div>
   </footer>

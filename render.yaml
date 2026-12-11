@@ -23,7 +23,7 @@ services:
         sync: false
       - key: KEY_REQUIRED    # 0 = anyone can buy, 1 = sellers with a key only
         value: "0"
-      - key: HELP_URL        # e.g. https://t.me/yourname, or leave empty
+      - key: HELP_URL        # support link; empty = https://t.me/kheangggg, "off" = none
         sync: false
       # ---- ROS LD partner API ----
       - key: ROSLD_BASE

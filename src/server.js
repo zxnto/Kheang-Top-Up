@@ -57,7 +57,7 @@ app.get('/api/shop', (req, res) => res.json({
   payments: config.aba.enabled || config.payway.enabled,
   khqr: config.aba.enabled, // ABA KHQR from your payment link
   key_required: config.keyRequired, // true: only sellers with a key can buy
-  help_url: config.helpUrl || undefined, // "Help" link in the header (e.g. your Telegram)
+  help_url: config.helpUrl || undefined, // customer support link (your Telegram)
 }));
 
 app.get('/api/packs', wrap(async (req, res) => {
