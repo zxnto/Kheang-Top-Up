@@ -129,6 +129,29 @@ body.km .card-head h2 { font-size: 1.25rem; }
   border-radius: 7px; background: var(--orange-soft); color: var(--orange); font-weight: 700; font-size: .85rem;
 }
 
+/* ---------------------------------------------------------------- promotion ($4 set, bought on Telegram) */
+.promo {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 26px 0 0;
+  border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 196, 61, .35);
+  background: linear-gradient(135deg, #2a1f0d 0%, #1c1c1f 55%);
+  box-shadow: 0 12px 40px rgba(255, 170, 40, .08);
+}
+.promo-img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1280 / 714; }
+.promo-info { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+.promo-tag {
+  align-self: flex-start; padding: 3px 10px; border-radius: 4px; background: #ffc43d; color: #2a1800;
+  font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+body.km .promo-tag { letter-spacing: 0; font-size: .8rem; }
+.promo h2 { margin: 10px 0 0; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.015em; }
+.promo-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; color: #e4e4e7; }
+.promo-items li span[aria-hidden] { display: inline-block; width: 1.5em; }
+.promo-buy { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+.promo-price { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; color: #ffc43d; line-height: 1; }
+.promo-buy .btn { padding: 12px 18px; }
+.promo-note { margin: 12px 0 0; color: var(--muted); font-size: .84rem; }
+body.paying .promo { display: none; }
+
 /* ---------------------------------------------------------------- inputs */
 .row { display: flex; gap: 10px; }
 .field {
@@ -306,6 +329,7 @@ body.km .co-card h2 { font-size: 1.45rem; }
 
 /* ---------------------------------------------------------------- smaller screens */
 @media (max-width: 1020px) {
+  .promo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .layout { grid-template-columns: 1fr; }
   .col-side { position: static; }
 }
@@ -328,6 +352,10 @@ body.km .co-card h2 { font-size: 1.45rem; }
   .card { padding: 16px; }
   .card-head h2 { font-size: 1.2rem; }
   .how ol { grid-template-columns: 1fr; gap: 16px; }
+  .promo { grid-template-columns: 1fr; margin-top: 18px; }
+  .promo-info { padding: 16px; }
+  .promo h2 { font-size: 1.2rem; }
+  .promo-buy .btn { flex: 1; }
   .how-tag { display: none; }
   .co-card { padding: 20px 14px; }
 }

@@ -10,6 +10,12 @@ const T = {
     nav_how: 'How it works',
     nav_help: 'Help',
     support: 'Support',
+    nav_promo: 'Special offer',
+    promo_tag: 'Special offer',
+    promo_title: '$4 set: 4 skins + 4,999 diamonds',
+    promo_diamonds: '4,999 diamonds',
+    promo_btn: 'Buy on Telegram',
+    promo_note: 'This set is not sold on the website. Message us on Telegram to buy it.',
     help_title: 'Need help?',
     help_sub: 'Message us on Telegram. We reply as soon as we can.',
     help_btn: 'Contact us on Telegram',
@@ -138,6 +144,12 @@ const T = {
     nav_how: 'របៀបបញ្ចូល',
     nav_help: 'ជំនួយ',
     support: 'ជំនួយ',
+    nav_promo: 'ប្រូម៉ូសិន',
+    promo_tag: 'ប្រូម៉ូសិនពិសេស',
+    promo_title: 'ឈុត $4៖ ស្គីន 4 + ពេជ្រ 4999 គ្រាប់',
+    promo_diamonds: 'ពេជ្រ 4999 គ្រាប់',
+    promo_btn: 'ទិញតាម Telegram',
+    promo_note: 'ឈុតនេះមិនលក់នៅលើគេហទំព័រទេ។ សូមផ្ញើសារមកយើងតាម Telegram ដើម្បីទិញ។',
     help_title: 'ត្រូវការជំនួយ?',
     help_sub: 'ផ្ញើសារមកយើងតាម Telegram។ យើងនឹងឆ្លើយតបឆាប់ៗ។',
     help_btn: 'ទាក់ទងយើងតាម Telegram',
@@ -786,6 +798,7 @@ document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListen
     if (shop.help_url) {
       const handle = (shop.help_url.match(/^https:\/\/t\.me\/([A-Za-z0-9_]+)\/?$/) || [])[1];
       document.querySelectorAll('.js-help').forEach((el) => { el.href = shop.help_url; el.hidden = false; });
+      document.querySelectorAll('.js-promo').forEach((el) => (el.hidden = false)); // the promo is bought on Telegram
       document.querySelectorAll('.js-help-handle').forEach((el) => (el.textContent = handle ? '@' + handle : ''));
     }
     // "Kheang Top Up" -> "Kheang" in white + "Top Up" in red
