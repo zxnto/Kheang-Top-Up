@@ -67,29 +67,14 @@ button, input { font: inherit; color: inherit; }
 .lang button[aria-pressed="true"] { background: #2c2c31; color: var(--text); }
 
 /* ---------------------------------------------------------------- banner */
-.hero { position: relative; border-bottom: 1px solid #3a2516; background: #0f0d0c; }
-/* all slides sit in one grid cell and fade; the banner is as tall as the tallest slide */
-.slides { display: grid; }
-.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; }
-.slide.is-on { opacity: 1; visibility: visible; }
-.slide-main {
+.hero {
+  border-bottom: 1px solid #3a2516;
   background:
     linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, rgba(20, 20, 22, .55) 48%, rgba(20, 20, 22, 0) 62%),
     url("/hero-gem.jpg") right center / auto 100% no-repeat,
     #0f0d0c;
 }
-.hero-nav {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
-  display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 999px;
-  background: rgba(12, 12, 14, .6); backdrop-filter: blur(6px);
-}
-.hn-btn { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent; color: #d4d4d8; cursor: pointer; }
-.hn-btn:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.hero-dots { display: flex; gap: 7px; }
-.hero-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .35); cursor: pointer; transition: width .3s, background .3s; }
-.hero-dots button[aria-current="true"] { width: 24px; background: var(--orange); }
-@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
-.hero-in { max-width: 1264px; margin: 0 auto; padding: 30px 24px 50px; min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hero-in { max-width: 1264px; margin: 0 auto; padding: 30px 24px 30px; min-height: 346px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero-chip {
   display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px;
   border: 1px solid rgba(255, 138, 61, .45); background: rgba(255, 138, 61, .08); border-radius: 4px;
@@ -144,23 +129,28 @@ body.km .card-head h2 { font-size: 1.25rem; }
   border-radius: 7px; background: var(--orange-soft); color: var(--orange); font-weight: 700; font-size: .85rem;
 }
 
-/* ---------------------------------------------------------------- promotion slide ($4 set, bought on Telegram) */
-.slide-promo { background: radial-gradient(ellipse at 75% 40%, #4a3210 0%, #1e160b 45%, #0f0d0c 75%); }
-.promo-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 32px; }
-.promo-img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 714; border-radius: 12px; border: 1px solid rgba(255, 196, 61, .4); box-shadow: 0 16px 40px rgba(0, 0, 0, .5), 0 0 40px rgba(255, 170, 40, .12); }
+/* ---------------------------------------------------------------- promotion ($4 set, bought on Telegram) */
+.promo {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 26px 0 0;
+  border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 196, 61, .35);
+  background: linear-gradient(135deg, #2a1f0d 0%, #1c1c1f 55%);
+  box-shadow: 0 12px 40px rgba(255, 170, 40, .08);
+}
+.promo-img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1280 / 714; }
+.promo-info { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
 .promo-tag {
-  align-self: flex-start; display: inline-block; padding: 3px 10px; border-radius: 4px; background: #ffc43d; color: #2a1800;
+  align-self: flex-start; padding: 3px 10px; border-radius: 4px; background: #ffc43d; color: #2a1800;
   font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
 body.km .promo-tag { letter-spacing: 0; font-size: .8rem; }
-.promo-info h2 { margin: 12px 0 0; font-size: 1.9rem; line-height: 1.2; letter-spacing: -.02em; }
-body.km .promo-info h2 { font-size: 1.55rem; }
-.promo-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: .93rem; color: #e4e4e7; }
+.promo h2 { margin: 10px 0 0; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.015em; }
+.promo-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; color: #e4e4e7; }
 .promo-items li span[aria-hidden] { display: inline-block; width: 1.5em; }
 .promo-buy { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
-.promo-price { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; color: #ffc43d; line-height: 1; }
+.promo-price { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; color: #ffc43d; line-height: 1; }
 .promo-buy .btn { padding: 12px 18px; }
-.promo-note { margin: 12px 0 0; color: #b5b0a6; font-size: .84rem; }
+.promo-note { margin: 12px 0 0; color: var(--muted); font-size: .84rem; }
+body.paying .promo { display: none; }
 
 /* ---------------------------------------------------------------- inputs */
 .row { display: flex; gap: 10px; }
@@ -339,8 +329,7 @@ body.km .co-card h2 { font-size: 1.45rem; }
 
 /* ---------------------------------------------------------------- smaller screens */
 @media (max-width: 1020px) {
-  .promo-in { gap: 22px; }
-  .promo-items { grid-template-columns: 1fr; }
+  .promo { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .layout { grid-template-columns: 1fr; }
   .col-side { position: static; }
 }
@@ -351,27 +340,22 @@ body.km .co-card h2 { font-size: 1.45rem; }
   .help-btn span { display: none; }
   .help-go .js-help-handle { display: none; }
   .brand-name { font-size: 1.05rem; }
-  .slide-main {
+  .hero {
     background:
       linear-gradient(180deg, rgba(20, 20, 22, .2) 0%, rgba(20, 20, 22, .75) 55%, var(--bg) 100%),
       url("/hero-gem.jpg") 70% top / cover no-repeat,
       #0f0d0c;
   }
-  .hero-in { min-height: 0; padding: 120px 16px 56px; justify-content: flex-end; }
-  .promo-in { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; align-content: start; }
-  .promo-in .promo-img { order: -1; }
-  .promo-info h2 { font-size: 1.3rem; margin-top: 8px; }
-  body.km .promo-info h2 { font-size: 1.2rem; }
-  .promo-items { grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: .86rem; margin-top: 10px; }
-  .promo-price { font-size: 1.8rem; }
-  .promo-buy { margin-top: 12px; }
-  .promo-buy .btn { flex: 1; }
-  .promo-note { font-size: .8rem; }
+  .hero-in { min-height: 0; padding: 120px 16px 26px; }
   main { padding: 0 14px 30px; }
   .crumbs { margin: 20px 0 14px; }
   .card { padding: 16px; }
   .card-head h2 { font-size: 1.2rem; }
   .how ol { grid-template-columns: 1fr; gap: 16px; }
+  .promo { grid-template-columns: 1fr; margin-top: 18px; }
+  .promo-info { padding: 16px; }
+  .promo h2 { font-size: 1.2rem; }
+  .promo-buy .btn { flex: 1; }
   .how-tag { display: none; }
   .co-card { padding: 20px 14px; }
 }
