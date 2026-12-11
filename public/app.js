@@ -744,9 +744,13 @@ $('#save-qr').addEventListener('click', async () => {
     const blob = await qrPicture();
     const name = `KHQR-${o.ref || 'order'}.png`;
     const file = new File([blob], name, { type: 'image/png' });
-    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    // Phones: the share sheet has "Save image" (iPhone) / save to Photos; elsewhere a normal download.
-    if (mobile && navigator.canShare?.({ files: [file] })) {
+    const ua = navigator.userAgent;
+    // Android browsers save a download straight into the gallery (Downloads album), so download there.
+    // Only iPhone (downloads go to Files, not Photos) and Android in-app webviews (no downloads)
+    // use the share sheet, whose "Save image" puts it in Photos.
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const webview = /Android/i.test(ua) && /; wv\)/.test(ua);
+    if ((ios || webview) && navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file] }); $('#save-msg').hidden = false; return; }
       catch (err) { if (err.name === 'AbortError') return; }
     }
