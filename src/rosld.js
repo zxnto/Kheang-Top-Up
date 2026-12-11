@@ -36,9 +36,18 @@ const playerCache = new Map(); // id -> { at, value }
 
 export async function getPacks() {
   if (packsCache.packs && Date.now() - packsCache.at < 5 * 60_000) return packsCache.packs;
-  const { packs } = await call('GET', '/packs');
-  packsCache = { at: Date.now(), packs };
-  return packs;
+  try {
+    const { packs } = await call('GET', '/packs');
+    packsCache = { at: Date.now(), packs };
+    return packs;
+  } catch (e) {
+    // ROS LD did not answer: keep selling with the last list we had (packs rarely change).
+    if (packsCache.packs) {
+      console.warn(`[rosld] packs: ${e.message}. Using the list from ${Math.round((Date.now() - packsCache.at) / 60000)} min ago.`);
+      return packsCache.packs;
+    }
+    throw e;
+  }
 }
 
 /** Returns {id, nickname} or null when the player does not exist. */

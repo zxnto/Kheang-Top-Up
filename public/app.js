@@ -63,7 +63,8 @@ const T = {
     slow_down: 'Too many tries. Please wait a minute and try again.',
     payments_unavailable: 'Online payment is not open yet. Please come back soon.',
     error: 'Something went wrong. Please try again.',
-    packs_error: 'Could not load packs. Please refresh the page.',
+    packs_error: 'Could not load the packs right now.',
+    retry: 'Try again',
     // seller key mode
     step_key: 'Seller key',
     key_ph: 'Seller key (ks_...)',
@@ -186,7 +187,8 @@ const T = {
     slow_down: 'ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំមួយនាទី រួចព្យាយាមម្ដងទៀត។',
     payments_unavailable: 'ការបង់ប្រាក់តាមអនឡាញមិនទាន់បើកនៅឡើយទេ។ សូមត្រឡប់មកវិញឆាប់ៗនេះ។',
     error: 'មានបញ្ហាអ្វីមួយ។ សូមព្យាយាមម្ដងទៀត។',
-    packs_error: 'មិនអាចផ្ទុកកញ្ចប់បានទេ។ សូមផ្ទុកទំព័រឡើងវិញ។',
+    packs_error: 'មិនអាចផ្ទុកកញ្ចប់បានទេឥឡូវនេះ។',
+    retry: 'ព្យាយាមម្ដងទៀត',
     step_key: 'កូដសម្ងាត់អ្នកលក់',
     key_ph: 'កូដអ្នកលក់ (ks_...)',
     unlock: 'ផ្ទៀងផ្ទាត់',
@@ -415,15 +417,26 @@ function renderPacks() {
   });
 }
 
+// Tries a few times (the site may be restarting, or the game server slow), then offers "Try again".
 async function loadPacks() {
-  try {
-    state.publicPacks = (await api('GET', '/api/packs')).packs;
-    if (!state.seller) state.packs = state.publicPacks;
-    renderPacks();
-  } catch {
-    $('#packs').textContent = t('packs_error');
+  $('#packs-error').hidden = true;
+  for (const wait of [0, 2000, 5000]) {
+    if (wait) await new Promise((ok) => setTimeout(ok, wait));
+    try {
+      state.publicPacks = (await api('GET', '/api/packs')).packs;
+      if (!state.seller) state.packs = state.publicPacks;
+      renderPacks();
+      return;
+    } catch {}
   }
+  if (!state.packs.length) $('#packs-error').hidden = false;
 }
+$('#packs-retry').addEventListener('click', async () => {
+  const b = $('#packs-retry');
+  b.disabled = true;
+  await loadPacks();
+  b.disabled = false;
+});
 
 // ---------------------------------------------------------------- step 3: pay
 function renderSummary() {

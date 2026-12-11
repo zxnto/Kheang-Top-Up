@@ -175,6 +175,12 @@ body.km .card-head h2 { font-size: 1.25rem; }
 .pack .tag { font-size: .68rem; font-weight: 600; color: var(--orange-hi); white-space: nowrap; }
 .pack .tag.best { color: var(--orange); }
 
+.packs-error {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 16px; border-radius: 8px; background: rgba(248, 113, 113, .08); border: 1px solid rgba(248, 113, 113, .25); color: #fca5a5;
+}
+.packs-error .btn { padding: 9px 16px; }
+
 /* ---------------------------------------------------------------- seller key */
 .key-card { padding: 0; }
 .key-card summary {
