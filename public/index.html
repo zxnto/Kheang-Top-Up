@@ -31,38 +31,50 @@
     </div>
   </header>
 
-  <!-- Banner -->
-  <section class="hero">
+  <!-- Banner: slides switch by themselves (dots, arrows and swipe too). A new slide = one more <div class="slide">. -->
+  <section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+    <div class="slides">
+    <div class="slide slide-main is-on" role="group" aria-roledescription="slide">
     <div class="hero-in">
       <span class="hero-chip"><span class="dot" aria-hidden="true">◆</span> Rule Last Drop <span class="sep">/</span> <span data-t="topup_center"></span></span>
       <h1><span class="hero-l1" data-t="hero_l1"></span><span class="hero-l2" data-t="hero_l2"></span></h1>
       <p class="hero-sub" data-t="hero_sub"></p>
       <a class="btn btn-main hero-cta" href="#shop"><span data-t="hero_cta"></span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+    </div>
+
+    <!-- Promotion: the $4 set, sold on Telegram only (hidden when the shop has no support link). To end it, delete this slide. -->
+    <div class="slide slide-promo js-promo" id="promo" hidden role="group" aria-roledescription="slide">
+      <div class="hero-in promo-in">
+        <div class="promo-info">
+          <span class="promo-tag" data-t="promo_tag"></span>
+          <h2 data-t="promo_title"></h2>
+          <ul class="promo-items">
+            <li><span aria-hidden="true">🛵</span> Vespa ×1</li>
+            <li><span aria-hidden="true">🐔</span> Top Chicken ×1</li>
+            <li><span aria-hidden="true">🐓</span> Free-range Chicken ×1</li>
+            <li><span aria-hidden="true">🐣</span> Hatching Chick ×1</li>
+            <li><span aria-hidden="true">💎</span> <span data-t="promo_diamonds"></span></li>
+          </ul>
+          <div class="promo-buy">
+            <b class="promo-price">$4.00</b>
+            <a class="btn btn-tg js-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span data-t="promo_btn"></span></a>
+          </div>
+          <p class="promo-note" data-t="promo_note"></p>
+        </div>
+        <img class="promo-img" src="/promo-set-4usd.jpg" width="1280" height="714" alt="$4 set: Vespa, Top Chicken, Free-range Chicken, Hatching Chick + 4,999 diamonds">
+      </div>
+    </div>
+    </div>
+
+    <div class="hero-nav" id="hero-nav" hidden>
+      <button type="button" class="hn-btn" id="hero-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="hero-dots" id="hero-dots"></div>
+      <button type="button" class="hn-btn" id="hero-next" aria-label="Next"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </section>
 
   <main>
-    <!-- Promotion: sold on Telegram only (hidden when the shop has no support link). To end it, delete this section. -->
-    <section class="promo js-promo" id="promo" hidden>
-      <img class="promo-img" src="/promo-set-4usd.jpg" width="1280" height="714" alt="$4 set: Vespa, Top Chicken, Free-range Chicken, Hatching Chick + 4,999 diamonds">
-      <div class="promo-info">
-        <span class="promo-tag" data-t="promo_tag"></span>
-        <h2 data-t="promo_title"></h2>
-        <ul class="promo-items">
-          <li><span aria-hidden="true">🛵</span> Vespa ×1</li>
-          <li><span aria-hidden="true">🐔</span> Top Chicken ×1</li>
-          <li><span aria-hidden="true">🐓</span> Free-range Chicken ×1</li>
-          <li><span aria-hidden="true">🐣</span> Hatching Chick ×1</li>
-          <li><span aria-hidden="true">💎</span> <span data-t="promo_diamonds"></span></li>
-        </ul>
-        <div class="promo-buy">
-          <b class="promo-price">$4.00</b>
-          <a class="btn btn-tg js-help" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.9c.2-1.1-.9-2-2.1-1.6ZM9.6 14.4l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z" fill="currentColor"/></svg><span data-t="promo_btn"></span></a>
-        </div>
-        <p class="promo-note" data-t="promo_note"></p>
-      </div>
-    </section>
-
     <p class="crumbs"><span data-t="topup_center"></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rule Last Drop</b></p>
 
     <!-- Order form -->

@@ -786,6 +786,73 @@ $('#cancel-btn').addEventListener('click', () => {
 });
 document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListener('click', resetShop));
 
+// ---------------------------------------------------------------- banner slideshow
+// Fades between the banner slides every 6 s. Stops while the mouse or keyboard is on it, when the
+// tab is hidden, or for people who ask for less motion. Dots, arrows and swiping also switch.
+const hero = { slides: [], i: 0, timer: null, held: false };
+function heroShow(n) {
+  const { slides } = hero;
+  if (!slides.length) return;
+  hero.i = (n + slides.length) % slides.length;
+  slides.forEach((el, k) => {
+    const on = k === hero.i;
+    el.classList.toggle('is-on', on);
+    el.setAttribute('aria-hidden', String(!on));
+    el.inert = !on; // links on hidden slides can't be tabbed to
+  });
+  document.querySelectorAll('#hero-dots button').forEach((d, k) => d.setAttribute('aria-current', String(k === hero.i)));
+}
+function heroPlay() {
+  clearInterval(hero.timer);
+  if (hero.slides.length < 2 || hero.held || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.timer = setInterval(() => heroShow(hero.i + 1), 6000);
+}
+function heroGo(n) { heroShow(n); heroPlay(); } // a click restarts the 6 s
+function initHero() {
+  hero.slides = [...document.querySelectorAll('.hero .slide')].filter((el) => !el.hidden);
+  const many = hero.slides.length > 1;
+  $('#hero-nav').hidden = !many;
+  const dots = $('#hero-dots');
+  dots.innerHTML = '';
+  hero.slides.forEach((_, k) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', `${k + 1} / ${hero.slides.length}`);
+    d.addEventListener('click', () => heroGo(k));
+    dots.append(d);
+  });
+  hero.slides.forEach((el, k) => el.setAttribute('aria-label', `${k + 1} / ${hero.slides.length}`));
+  heroShow(0);
+  heroPlay();
+}
+$('#hero-prev').addEventListener('click', () => heroGo(hero.i - 1));
+$('#hero-next').addEventListener('click', () => heroGo(hero.i + 1));
+{
+  const box = document.querySelector('.hero');
+  const hold = (v) => { hero.held = v; heroPlay(); };
+  box.addEventListener('mouseenter', () => hold(true));
+  box.addEventListener('mouseleave', () => hold(false));
+  box.addEventListener('focusin', () => hold(true));
+  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) hold(false); });
+  document.addEventListener('visibilitychange', heroPlay);
+  let x0 = null, y0 = 0;
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) heroGo(hero.i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+// "Special offer" in the menu: show that slide
+document.querySelectorAll('a[href="#promo"]').forEach((l) => l.addEventListener('click', (e) => {
+  const k = hero.slides.indexOf($('#promo'));
+  if (k < 0) return;
+  e.preventDefault();
+  heroGo(k);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+
 // ---------------------------------------------------------------- start
 (async function init() {
   try {
@@ -808,6 +875,7 @@ document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListen
     if (m) brand.append(Object.assign(document.createElement('em'), { textContent: m[2] }));
     $('#foot-name').textContent = shop.name;
   } catch {}
+  initHero(); // after the promo slide is shown or not
   try {
     // Refill the last Player ID, but look the name up again (never trust a saved name).
     const saved = JSON.parse(sessionStorage.getItem('player') || 'null');
