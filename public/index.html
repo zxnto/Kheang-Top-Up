@@ -243,6 +243,14 @@
       <span class="secure"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="foot"></span></span>
     </div>
   </footer>
+  <!-- Background song (YouTube player, starts on tap). Song: see MUSIC in app.js. -->
+  <button type="button" class="music-btn" id="music-btn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="music_play"></span></button>
+  <div class="music-card" id="music-card" hidden>
+    <div class="music-head"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="music-title" id="music-title"></span>
+      <button type="button" class="music-x" id="music-close" data-ta="music_close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="music-frame" id="music-frame"></div>
+  </div>
   <script src="/app.js" type="module"></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ const T = {
     help_title: 'Need help?',
     help_sub: 'Message us on Telegram. We reply as soon as we can.',
     help_btn: 'Contact us on Telegram',
+    music_play: 'Play music',
+    music_close: 'Stop music',
     perk1: 'Instant delivery',
     perk2: 'Pay with ABA KHQR',
     perk3: 'Cheaper than the store',
@@ -153,6 +155,8 @@ const T = {
     help_title: 'ត្រូវការជំនួយ?',
     help_sub: 'ផ្ញើសារមកយើងតាម Telegram។ យើងនឹងឆ្លើយតបឆាប់ៗ។',
     help_btn: 'ទាក់ទងយើងតាម Telegram',
+    music_play: 'ចាក់ចម្រៀង',
+    music_close: 'បិទចម្រៀង',
     perk1: 'ទទួលបានភ្លាមៗ',
     perk2: 'បង់តាម ABA KHQR',
     perk3: 'ថោកជាងតម្លៃហាង',
@@ -333,6 +337,7 @@ function applyLang() {
   document.documentElement.lang = state.lang;
   document.body.classList.toggle('km', state.lang === 'km');
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll('[data-ta]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.ta)));
   document.querySelectorAll('[data-tp]').forEach((el) => (el.placeholder = t(el.dataset.tp)));
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === state.lang));
   renderKey();
@@ -789,6 +794,32 @@ $('#cancel-btn').addEventListener('click', () => {
   resetShop();
 });
 document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListener('click', resetShop));
+
+// ---------------------------------------------------------------- background song
+// The official YouTube video, in YouTube's own player (no copy of the song on this site).
+// It starts only when the visitor taps "Play music" (browsers block sound before a tap),
+// loops, and stops when the player is closed. To change the song, change the video id.
+const MUSIC = { id: '3mmUl2112Cw', title: 'VANNDA · U Know U Know' };
+function musicOpen() {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${MUSIC.id}?autoplay=1&loop=1&playlist=${MUSIC.id}&rel=0&playsinline=1`;
+  f.title = MUSIC.title;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('#music-frame').replaceChildren(f);
+  $('#music-card').hidden = false;
+  $('#music-btn').hidden = true;
+  document.body.classList.add('music-on');
+}
+function musicClose() {
+  $('#music-frame').replaceChildren(); // removing the player stops the song
+  $('#music-card').hidden = true;
+  $('#music-btn').hidden = false;
+  document.body.classList.remove('music-on');
+}
+$('#music-title').textContent = MUSIC.title;
+$('#music-btn').addEventListener('click', musicOpen);
+$('#music-close').addEventListener('click', musicClose);
 
 // ---------------------------------------------------------------- start
 (async function init() {
