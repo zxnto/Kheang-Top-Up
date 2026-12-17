@@ -335,6 +335,8 @@ body.km .co-card h2 { font-size: 1.45rem; }
 }
 .music-btn:hover { border-color: var(--orange); color: #fff; }
 .music-btn[hidden] { display: none; }
+.music-btn.on { border-color: var(--orange); background: #3a2414; color: #fff; }
+.music-card.is-off { opacity: 0; pointer-events: none; z-index: -1; } /* the song plays, the video box is hidden */
 .music-card {
   position: fixed; left: 18px; bottom: 18px; z-index: 40; width: 320px; border-radius: 14px; overflow: hidden;
   background: #1c1c1f; border: 1px solid #5a3a20; box-shadow: 0 16px 40px rgba(0, 0, 0, .6);

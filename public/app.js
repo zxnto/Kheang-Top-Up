@@ -797,28 +797,63 @@ document.querySelectorAll('[data-action="new"]').forEach((b) => b.addEventListen
 
 // ---------------------------------------------------------------- background song
 // The official YouTube video, in YouTube's own player (no copy of the song on this site).
-// It starts only when the visitor taps "Play music" (browsers block sound before a tap),
-// loops, and stops when the player is closed. To change the song, change the video id.
+// It starts only when the visitor taps "Play music" (browsers block sound before a tap) and
+// loops; the same button stops it. The video box is hidden while the song plays. If the song has
+// not started after 8 s (some phones want a tap on the video itself), the box shows until it does.
+// To change the song, change the video id.
 const MUSIC = { id: '3mmUl2112Cw', title: 'VANNDA · U Know U Know' };
+const MUSIC_HOST = 'https://www.youtube-nocookie.com';
+const music = { frame: null, timer: null, hello: null };
+function musicBox(show) {
+  $('#music-card').classList.toggle('is-off', !show);
+  $('#music-card').inert = !show;
+  $('#music-btn').hidden = show; // the box has its own stop button
+  document.body.classList.toggle('music-on', show);
+}
+function musicLabel(key) {
+  const el = $('#music-btn [data-t]');
+  el.dataset.t = key;
+  el.textContent = t(key);
+  $('#music-btn').classList.toggle('on', key === 'music_close');
+}
 function musicOpen() {
   const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${MUSIC.id}?autoplay=1&loop=1&playlist=${MUSIC.id}&rel=0&playsinline=1`;
+  f.src = `${MUSIC_HOST}/embed/${MUSIC.id}?autoplay=1&loop=1&playlist=${MUSIC.id}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   f.title = MUSIC.title;
   f.allow = 'autoplay; encrypted-media; picture-in-picture';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
+  music.frame = f;
   $('#music-frame').replaceChildren(f);
   $('#music-card').hidden = false;
-  $('#music-btn').hidden = true;
-  document.body.classList.add('music-on');
+  musicBox(false);
+  musicLabel('music_close');
+  // ask the player to report its state (it answers once it has loaded)
+  f.addEventListener('load', () => {
+    clearInterval(music.hello);
+    if (music.frame !== f) return;
+    music.hello = setInterval(() => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), MUSIC_HOST), 500);
+  });
+  music.timer = setTimeout(() => musicBox(true), 8000);
 }
 function musicClose() {
+  clearInterval(music.hello);
+  clearTimeout(music.timer);
+  music.frame = null;
   $('#music-frame').replaceChildren(); // removing the player stops the song
+  musicBox(false);
   $('#music-card').hidden = true;
-  $('#music-btn').hidden = false;
-  document.body.classList.remove('music-on');
+  musicLabel('music_play');
 }
+window.addEventListener('message', (e) => {
+  if (e.origin !== MUSIC_HOST || !music.frame || e.source !== music.frame.contentWindow) return;
+  let d;
+  try { d = JSON.parse(e.data); } catch { return; }
+  clearInterval(music.hello); // it heard us
+  const st = d.event === 'onStateChange' ? d.info : d.info?.playerState;
+  if (st === 1) { clearTimeout(music.timer); musicBox(false); } // playing: hide the box
+});
 $('#music-title').textContent = MUSIC.title;
-$('#music-btn').addEventListener('click', musicOpen);
+$('#music-btn').addEventListener('click', () => (music.frame ? musicClose() : musicOpen()));
 $('#music-close').addEventListener('click', musicClose);
 
 // ---------------------------------------------------------------- start
