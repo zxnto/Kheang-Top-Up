@@ -1,0 +1,44 @@
+/* Christmas look, switched on by xmas.js (body.xmas) */
+.x-snow { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.xmas .brand { position: relative; }
+.x-hat { position: absolute; left: -8px; top: -10px; width: 29px; transform: rotate(-14deg); transform-origin: 40% 90%; animation: x-hat 3.6s ease-in-out infinite alternate; }
+@keyframes x-hat { to { transform: rotate(-5deg); } }
+
+/* string lights */
+.x-lights { position: absolute; left: 0; right: 0; top: 0; height: 46px; overflow: hidden; z-index: 2; pointer-events: none; }
+.x-lights svg { display: block; }
+.x-bulb { --c: #ff4b3e; animation: x-bulb 2.4s ease-in-out infinite; }
+.x-bulb.c1 { --c: #ffc933; animation-delay: -.6s; }
+.x-bulb.c2 { --c: #3ddc84; animation-delay: -1.2s; }
+.x-bulb.c3 { --c: #4cc2ff; animation-delay: -1.8s; }
+.x-bulb .lamp { fill: var(--c); }
+.x-bulb .glow { fill: var(--c); opacity: .22; }
+@keyframes x-bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.xmas .hero-in { padding-top: 52px; }
+
+/* Santa crosses the banner, then waits off screen */
+.x-sleigh { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; pointer-events: none; }
+.x-sleigh svg { position: absolute; left: 0; top: 20%; width: 210px; animation: x-fly 20s linear infinite; will-change: transform; filter: drop-shadow(0 0 7px rgba(255, 200, 100, .45)); }
+.x-sleigh { container-type: inline-size; }
+@keyframes x-fly {
+  0%, 8% { transform: translate(-230px, 60px) rotate(-7deg); }
+  30% { transform: translate(30cqw, 14px) rotate(-3deg); }
+  48% { transform: translate(64cqw, 4px) rotate(2deg); }
+  66%, 100% { transform: translate(calc(100cqw + 30px), -46px) rotate(-8deg); }
+}
+.x-deer { animation: x-deer .55s ease-in-out infinite alternate; }
+.x-deer.d2 { animation-delay: -.3s; }
+@keyframes x-deer { from { transform: translateY(1.5px) rotate(3deg); } to { transform: translateY(-2px) rotate(-4deg); } }
+
+/* snow lying on the order cards */
+.xmas .layout .card { position: relative; }
+.xmas .layout .card::before { content: ""; position: absolute; left: 5px; right: 5px; top: -8px; height: 20px; background: url("/xmas-snow.svg") 0 0 / 260px 20px repeat-x; border-radius: 9px 9px 0 0; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .xmas .hero-in { padding-top: 120px; }
+  .x-sleigh svg { width: 165px; top: 10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-hat, .x-bulb, .x-deer { animation: none; }
+  .x-sleigh { display: none; }
+}
